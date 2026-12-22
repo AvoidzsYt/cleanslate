@@ -1,0 +1,72 @@
+name: CleanSlate
+options:
+  bundleIdPrefix: com.cleanslate
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    IPHONEOS_DEPLOYMENT_TARGET: "16.0"
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Manual
+    CODE_SIGN_IDENTITY: ""
+targets:
+  CleanSlate:
+    type: application
+    platform: iOS
+    sources:
+      - CleanSlate
+      - path: CleanSlateBlocker/blockerRules.json
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.cleanslate.app
+        PRODUCT_NAME: CleanSlate
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "1"
+        GENERATE_INFOPLIST_FILE: NO
+    info:
+      path: CleanSlate/Info.plist
+      properties:
+        CFBundleDisplayName: CleanSlate
+        CFBundleShortVersionString: "1.0.0"
+        CFBundleVersion: "1"
+        LSRequiresIPhoneOS: true
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UIApplicationSupportsIndirectInputEvents: true
+    dependencies:
+      - target: CleanSlateBlocker
+        embed: true
+  CleanSlateBlocker:
+    type: app-extension
+    platform: iOS
+    sources:
+      - CleanSlateBlocker
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.cleanslate.app.Blocker
+        PRODUCT_NAME: CleanSlateBlocker
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SKIP_INSTALL: YES
+        GENERATE_INFOPLIST_FILE: NO
+    info:
+      path: CleanSlateBlocker/Info.plist
+      properties:
+        CFBundleDisplayName: CleanSlate Blocker
+        CFBundleShortVersionString: "1.0.0"
+        CFBundleVersion: "1"
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.Safari.content-blocker
+          NSExtensionPrincipalClass: ContentBlockerRequestHandler
+schemes:
+  CleanSlate:
+    build:
+      targets:
+        CleanSlate: all
+        CleanSlateBlocker: all
+    archive:
+      customArchiveName: CleanSlate
